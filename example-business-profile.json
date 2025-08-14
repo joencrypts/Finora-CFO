@@ -1,0 +1,36 @@
+{
+  "companyName": "TechStart Solutions",
+  "businessType": "private-limited",
+  "industry": "technology",
+  "yearsInBusiness": "1-2 years",
+  "companySize": "11-50 employees",
+  "contactName": "Sarah Johnson",
+  "position": "CEO",
+  "email": "sarah@techstart.com",
+  "phone": "+91-9876543210",
+  "address": "123 Innovation Park, Tech Hub, Bangalore, Karnataka 560001",
+  "annualRevenue": "₹10M-50M",
+  "currentFinancialTools": ["QuickBooks", "Excel/Spreadsheets", "Tally"],
+  "accountingMethod": "Accrual Basis",
+  "primaryGoals": [
+    "Scale Operations",
+    "Improve Cash Flow Management",
+    "Expand Market Reach",
+    "Optimize Tax Strategy"
+  ],
+  "growthChallenges": "managing rapid growth while maintaining profitability",
+  "additionalNotes": "Focusing on SaaS product development and B2B services",
+  "targetMarkets": ["SMEs", "Startups", "Enterprise"],
+  "fundingStage": "Series A",
+  "keyMetrics": {
+    "monthlyRecurringRevenue": "₹25,00,000",
+    "customerAcquisitionCost": "₹15,000",
+    "customerLifetimeValue": "₹2,50,000",
+    "churnRate": "5%"
+  },
+  "financialGoals": {
+    "shortTerm": "Achieve ₹50M ARR by end of year",
+    "mediumTerm": "Expand to 3 new cities",
+    "longTerm": "IPO preparation within 3 years"
+  }
+}

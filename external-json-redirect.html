@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Profile JSON Redirect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Business Profile JSON Redirect Setup</h1>
+    
+    <div class="container">
+        <h2>How to Set Up JSON Redirection</h2>
+        <p>This page demonstrates how to set up automatic JSON loading from an external website to your Virtual CFO dashboard.</p>
+    </div>
+
+    <div class="container">
+        <h3>Step 1: Host Your JSON File</h3>
+        <p>Upload your business profile JSON file to your web server. Example URLs:</p>
+        <ul>
+            <li><code>https://yourwebsite.com/business-profiles/company1.json</code></li>
+            <li><code>https://yourwebsite.com/api/business-profile?id=123</code></li>
+            <li><code>https://yourwebsite.com/data/startup-profile.json</code></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h3>Step 2: Configure CORS (if needed)</h3>
+        <p>If you're hosting the JSON on a different domain, you may need to configure CORS headers:</p>
+        <div class="code-block">
+// For Apache (.htaccess)
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+// For Node.js/Express
+app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Content-Type');
+    next();
+});
+        </div>
+    </div>
+
+    <div class="container">
+        <h3>Step 3: Test JSON Loading</h3>
+        <p>Use these test URLs to verify the functionality:</p>
+        
+        <button class="btn" onclick="testJSONLoad('https://jsonplaceholder.typicode.com/users/1')">
+            Test External JSON
+        </button>
+        
+        <button class="btn" onclick="redirectToDashboard()">
+            Open Virtual CFO Dashboard
+        </button>
+        
+        <div id="test-result"></div>
+    </div>
+
+    <div class="container">
+        <h3>Step 4: Implementation Example</h3>
+        <p>Here's how the fetch request works in the Virtual CFO dashboard:</p>
+        <div class="code-block">
+// In virtual-cfo-dashboard.js
+async loadBusinessProfileFromURL() {
+    const url = 'https://yourwebsite.com/business-profile.json';
+    
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const profileData = await response.json();
+        // Process the data...
+        
+    } catch (error) {
+        console.error('Error loading profile:', error);
+    }
+}
+        </div>
+    </div>
+
+    <div class="container">
+        <h3>Step 5: Dynamic JSON Generation</h3>
+        <p>You can also generate JSON dynamically based on user parameters:</p>
+        <div class="code-block">
+// Example: Generate JSON based on company ID
+app.get('/api/business-profile/:id', (req, res) => {
+    const companyId = req.params.id;
+    
+    // Fetch from database or generate based on ID
+    const profile = {
+        companyName: `Company ${companyId}`,
+        businessType: "corporation",
+        industry: "technology",
+        // ... more fields
+    };
+    
+    res.json(profile);
+});
+        </div>
+    </div>
+
+    <script>
+        async function testJSONLoad(url) {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.innerHTML = '<div class="success">Testing JSON load...</div>';
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        ✅ JSON loaded successfully!<br>
+                        Data preview: ${JSON.stringify(data).substring(0, 100)}...
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px;">
+                        ❌ Error loading JSON: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function redirectToDashboard() {
+            // Open the Virtual CFO dashboard in a new tab
+            window.open('layouts/index.html', '_blank');
+        }
+
+        // Example of how to set up automatic redirection
+        function setupAutoRedirect() {
+            // This function can be called from your external website
+            // to automatically redirect users to the Virtual CFO dashboard
+            // with a pre-configured JSON URL
+            
+            const jsonUrl = 'https://yourwebsite.com/business-profile.json';
+            const dashboardUrl = 'layouts/index.html';
+            
+            // Store the JSON URL in localStorage
+            localStorage.setItem('businessProfileURL', jsonUrl);
+            
+            // Redirect to dashboard
+            window.location.href = dashboardUrl;
+        }
+
+        // Example: Auto-redirect when this page loads (for testing)
+        // Uncomment the line below to test automatic redirection
+        // setTimeout(setupAutoRedirect, 3000);
+    </script>
+</body>
+</html>

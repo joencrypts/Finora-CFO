@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Daily Finance Entry | Virtual CFO Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Daily Financial Data Entry and Management" name="description" />
+    <meta content="Virtual CFO" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="assets/css/virtual-cfo-custom.css" rel="stylesheet" type="text/css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body data-sidebar="dark">
+
+<!-- Loader -->
+<div id="preloader">
+    <div id="status">
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <!-- LOGO -->
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo logo-dark">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+
+                    <a href="index.html" class="logo logo-light">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect" id="vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+
+                <div class="d-none d-sm-block ms-2">
+                    <h4 class="page-title font-size-18">Daily Finance Entry</h4>
+                </div>
+
+            </div>
+
+            <div class="d-flex">
+                <!-- Currency Selector -->
+                <div class="dropdown d-inline-block me-3">
+                    <button type="button" class="btn btn-outline-primary dropdown-toggle" id="currency-selector" 
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="mdi mdi-currency-inr me-1"></i>
+                        <span id="selected-currency">INR</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#" onclick="dailyFinance.changeCurrency('INR')">
+                            <i class="mdi mdi-currency-inr me-2"></i>INR (₹)
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="dailyFinance.changeCurrency('USD')">
+                            <i class="mdi mdi-currency-usd me-2"></i>USD ($)
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="dailyFinance.changeCurrency('EUR')">
+                            <i class="mdi mdi-currency-eur me-2"></i>EUR (€)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Business Info Display -->
+                <div class="d-none d-md-block me-3">
+                    <div class="text-end">
+                        <small class="text-muted d-block">Welcome, <span id="business-contact-name">Business Owner</span></small>
+                        <small class="text-muted d-block"><span id="business-name">Company</span> • <span id="business-industry">Industry</span></small>
+                    </div>
+                </div>
+
+                <div class="dropdown d-inline-block ms-2">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-1.jpg"
+                            alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="#"><i class="dripicons-user font-size-16 align-middle me-2"></i>
+                            Profile</a>
+                        <a class="dropdown-item" href="#"><i class="dripicons-gear font-size-16 align-middle me-2"></i>
+                            Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#"><i class="dripicons-exit font-size-16 align-middle me-2"></i>
+                            Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+
+        <div data-simplebar class="h-100">
+
+            <!--- Sidemenu -->
+            <div id="sidebar-menu">
+                <!-- Left Menu Start -->
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">Virtual CFO</li>
+
+                    <li>
+                        <a href="index.html" class="waves-effect">
+                            <i class="dripicons-device-desktop"></i>
+                            <span>Financial Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="daily-finance.html" class="waves-effect active">
+                            <i class="dripicons-calendar"></i>
+                            <span>Daily Finance Entry</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financial-calendar.html" class="waves-effect">
+                            <i class="dripicons-card"></i>
+                            <span>Financial Calendar</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cfo-ai-assistant.html" class="waves-effect">
+                            <i class="dripicons-network-1"></i>
+                            <span>AI CFO Assistant</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-title">Financial Analysis</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-graph-line"></i>
+                            <span> Financial Reports </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="revenue-analysis.html">Revenue Analysis</a></li>
+                            <li><a href="expense-breakdown.html">Expense Breakdown</a></li>
+                            <li><a href="cash-flow-analysis.html">Cash Flow Analysis</a></li>
+                            <li><a href="tax-optimization.html">Tax Optimization</a></li>
+                            <li><a href="profitability-trends.html">Profitability Trends</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-list"></i>
+                            <span> Financial Data </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="income-sources.html">Income Sources</a></li>
+                            <li><a href="expense-categories.html">Expense Categories</a></li>
+                            <li><a href="tax-records.html">Tax Records</a></li>
+                            <li><a href="fund-utilization.html">Fund Utilization</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-title">Settings & Tools</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-copy"></i>
+                            <span> Configuration </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="company-profile.html">Company Profile</a></li>
+                            <li><a href="tax-settings.html">Tax Settings</a></li>
+                            <li><a href="user-management.html">User Management</a></li>
+                            <li><a href="backup-restore.html">Backup & Restore</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-inbox"></i>
+                            <span> Integrations </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="bank-integration.html">Bank Integration</a></li>
+                            <li><a href="accounting-software.html">Accounting Software</a></li>
+                            <li><a href="tax-gateways.html">Tax Gateways</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+            <!-- Sidebar -->
+        </div>
+    </div>
+    <!-- Left Sidebar End -->
+
+    <!-- ========== Start right Content here ========== -->
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- Page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-flex align-items-center justify-content-between">
+                            <h4 class="mb-0">Daily Finance Entry</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Virtual CFO</a></li>
+                                    <li class="breadcrumb-item active">Daily Finance Entry</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Profile Summary -->
+                <div class="row mb-4" id="business-summary-section">
+                    <div class="col-12">
+                        <div class="card bg-gradient-info text-white">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-8">
+                                        <h5 class="mb-2">Welcome, <span id="welcome-contact-name">Business Owner</span>!</h5>
+                                        <p class="mb-2">Company: <strong><span id="welcome-company-name">Company</span></strong> • Industry: <strong><span id="welcome-industry">Industry</span></strong></p>
+                                        <p class="mb-0">Business Type: <strong><span id="welcome-business-type">Type</span></strong> • Revenue Scale: <strong><span id="welcome-revenue">Scale</span></strong></p>
+                                    </div>
+                                    <div class="col-lg-4 text-center">
+                                        <i class="mdi mdi-currency-inr font-size-48 text-white-50"></i>
+                                        <h6 class="mt-2">INR Default Currency</h6>
+                                        <p class="mb-0">All amounts in Indian Rupees</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Entry Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-plus-circle text-primary me-2"></i>Quick Financial Entry
+                                </h4>
+                                
+                                <!-- Entry Type Tabs -->
+                                <ul class="nav nav-tabs nav-tabs-custom" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-bs-toggle="tab" href="#income-tab" role="tab">
+                                            <i class="mdi mdi-arrow-up-circle text-success me-1"></i>Income Entry
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="tab" href="#expense-tab" role="tab">
+                                            <i class="mdi mdi-arrow-down-circle text-danger me-1"></i>Expense Entry
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <!-- Income Entry Tab -->
+                                    <div class="tab-pane active" id="income-tab" role="tabpanel">
+                                        <form id="income-form" class="mt-4">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="income-description" class="form-label">Income Description *</label>
+                                                        <input type="text" class="form-control" id="income-description" 
+                                                               placeholder="e.g., Software License Sales, Consulting Services" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="income-amount" class="form-label">Amount (₹) *</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">₹</span>
+                                                            <input type="number" class="form-control" id="income-amount" 
+                                                                   placeholder="0.00" step="0.01" min="0" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="income-category" class="form-label">Category *</label>
+                                                        <select class="form-select" id="income-category" required>
+                                                            <option value="">Select Category</option>
+                                                            <option value="Sales">Sales</option>
+                                                            <option value="Services">Services</option>
+                                                            <option value="Investments">Investments</option>
+                                                            <option value="Other Income">Other Income</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="income-date" class="form-label">Date *</label>
+                                                        <input type="date" class="form-control" id="income-date" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="income-payment-method" class="form-label">Payment Method</label>
+                                                        <select class="form-select" id="income-payment-method">
+                                                            <option value="Bank Transfer">Bank Transfer</option>
+                                                            <option value="Cash">Cash</option>
+                                                            <option value="Cheque">Cheque</option>
+                                                            <option value="Digital Payment">Digital Payment</option>
+                                                            <option value="Other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="income-notes" class="form-label">Additional Notes</label>
+                                                <textarea class="form-control" id="income-notes" rows="2" 
+                                                          placeholder="Any additional details about this income..."></textarea>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="submit" class="btn btn-success">
+                                                    <i class="mdi mdi-plus-circle me-2"></i>Add Income Entry
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    <!-- Expense Entry Tab -->
+                                    <div class="tab-pane" id="expense-tab" role="tabpanel">
+                                        <form id="expense-form" class="mt-4">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="expense-description" class="form-label">Expense Description *</label>
+                                                        <input type="text" class="form-control" id="expense-description" 
+                                                               placeholder="e.g., Office Rent, Employee Salaries, Marketing Expenses" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="expense-amount" class="form-label">Amount (₹) *</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text">₹</span>
+                                                            <input type="number" class="form-control" id="expense-amount" 
+                                                                   placeholder="0.00" step="0.01" min="0" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="expense-category" class="form-label">Category *</label>
+                                                        <select class="form-select" id="expense-category" required>
+                                                            <option value="">Select Category</option>
+                                                            <option value="Salaries">Salaries</option>
+                                                            <option value="Rent">Rent</option>
+                                                            <option value="Utilities">Utilities</option>
+                                                            <option value="Marketing">Marketing</option>
+                                                            <option value="R&D">R&D</option>
+                                                            <option value="Insurance">Insurance</option>
+                                                            <option value="Legal">Legal</option>
+                                                            <option value="Other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="expense-date" class="form-label">Date *</label>
+                                                        <input type="date" class="form-control" id="expense-date" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="mb-3">
+                                                        <label for="expense-payment-method" class="form-label">Payment Method</label>
+                                                        <select class="form-select" id="expense-payment-method">
+                                                            <option value="Bank Transfer">Bank Transfer</option>
+                                                            <option value="Cash">Cash</option>
+                                                            <option value="Cheque">Cheque</option>
+                                                            <option value="Digital Payment">Digital Payment</option>
+                                                            <option value="Credit Card">Credit Card</option>
+                                                            <option value="Other">Other</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Tax Exemption Section -->
+                                            <div class="mb-3">
+                                                <label class="form-label">Tax Exemptions (Select all that apply)</label>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="tax-exemption-rd" value="R&D">
+                                                            <label class="form-check-label" for="tax-exemption-rd">
+                                                                R&D Expenses
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="tax-exemption-equipment" value="Equipment">
+                                                            <label class="form-check-label" for="tax-exemption-equipment">
+                                                                Equipment Depreciation
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="tax-exemption-charity" value="Charitable Donation">
+                                                            <label class="form-check-label" for="tax-exemption-charity">
+                                                                Charitable Donations
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="expense-notes" class="form-label">Additional Notes</label>
+                                                <textarea class="form-control" id="expense-notes" rows="2" 
+                                                          placeholder="Any additional details about this expense..."></textarea>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="submit" class="btn btn-danger">
+                                                    <i class="mdi mdi-minus-circle me-2"></i>Add Expense Entry
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Statistics -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Today's Income</p>
+                                        <h4 class="mb-0" id="today-income">₹0</h4>
+                                    </div>
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-success">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-arrow-up font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Today's Expenses</p>
+                                        <h4 class="mb-0" id="today-expenses">₹0</h4>
+                                    </div>
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-danger">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-arrow-down font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Net Profit/Loss</p>
+                                        <h4 class="mb-0" id="today-profit-loss">₹0</h4>
+                                    </div>
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-primary">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-chart-line font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Tax Savings</p>
+                                        <h4 class="mb-0" id="today-tax-savings">₹0</h4>
+                                    </div>
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-warning">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-gavel font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Entries -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-history text-info me-2"></i>Recent Financial Entries
+                                </h4>
+                                <div class="table-responsive">
+                                    <table class="table table-centered table-nowrap mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Description</th>
+                                                <th>Category</th>
+                                                <th>Amount</th>
+                                                <th>Tax Exemptions</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-entries-tbody">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">
+                                                    No entries yet. Start by adding income or expense entries above.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        ©
+                        <script>document.write(new Date().getFullYear())</script> Virtual CFO Dashboard<span class="d-none d-sm-inline-block"> -
+                            AI-Powered Financial Management System</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->
+
+<!-- JAVASCRIPT -->
+<script src="assets/libs/jquery/jquery.min.js"></script>
+<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="assets/libs/simplebar/simplebar.min.js"></script>
+<script src="assets/libs/node-waves/waves.min.js"></script>
+
+<!-- App JS -->
+<script src="assets/js/app.js"></script>
+
+<!-- Daily Finance Entry JS -->
+<script src="assets/js/daily-finance-entry.js"></script>
+
+</body>
+
+</html>

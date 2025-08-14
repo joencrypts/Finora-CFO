@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Financial Calendar | Virtual CFO Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Monthly and Yearly Financial Calendar with Insights" name="description" />
+    <meta content="Virtual CFO" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FullCalendar -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+
+</head>
+
+<body data-sidebar="dark">
+
+<!-- Loader -->
+<div id="preloader">
+    <div id="status">
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <!-- LOGO -->
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo logo-dark">
+                        <span class="logo-sm">
+                            <img src="assets/images/logo-sm.png" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+
+                    <a href="index.html" class="logo logo-light">
+                        <span class="logo-sm">
+                            <img src="assets/images/logo-sm.png" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect" id="vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+
+                <div class="d-none d-sm-block ms-2">
+                    <h4 class="page-title font-size-18">Financial Calendar</h4>
+                </div>
+
+            </div>
+
+            <div class="d-flex">
+                <div class="dropdown d-inline-block ms-2">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-1.jpg"
+                            alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="index.html"><i class="dripicons-user font-size-16 align-middle me-2"></i>
+                            Back to Dashboard</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#"><i class="dripicons-exit font-size-16 align-middle me-2"></i>
+                            Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+
+        <div data-simplebar class="h-100">
+
+            <!--- Sidemenu -->
+            <div id="sidebar-menu">
+                <!-- Left Menu Start -->
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">Virtual CFO</li>
+
+                    <li>
+                        <a href="index.html" class="waves-effect">
+                            <i class="dripicons-device-desktop"></i>
+                            <span>Financial Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="daily-finance.html" class="waves-effect">
+                            <i class="dripicons-calendar"></i>
+                            <span>Daily Finance Entry</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financial-calendar.html" class="waves-effect active">
+                            <i class="dripicons-card"></i>
+                            <span>Financial Calendar</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cfo-ai-assistant.html" class="waves-effect">
+                            <i class="dripicons-network-1"></i>
+                            <span>AI CFO Assistant</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-title">Financial Analysis</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-graph-line"></i>
+                            <span> Financial Reports </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="revenue-analysis.html">Revenue Analysis</a></li>
+                            <li><a href="expense-breakdown.html">Expense Breakdown</a></li>
+                            <li><a href="cash-flow-analysis.html">Cash Flow Analysis</a></li>
+                            <li><a href="tax-optimization.html">Tax Optimization</a></li>
+                            <li><a href="profitability-trends.html">Profitability Trends</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-list"></i>
+                            <span> Financial Data </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="income-sources.html">Income Sources</a></li>
+                            <li><a href="expense-categories.html">Expense Categories</a></li>
+                            <li><a href="tax-records.html">Tax Records</a></li>
+                            <li><a href="fund-utilization.html">Fund Utilization</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-title">Settings & Tools</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-copy"></i>
+                            <span> Configuration </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="company-profile.html">Company Profile</a></li>
+                            <li><a href="tax-settings.html">Tax Settings</a></li>
+                            <li><a href="user-management.html">User Management</a></li>
+                            <li><a href="backup-restore.html">Backup & Restore</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-inbox"></i>
+                            <span> Integrations </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="bank-integration.html">Bank Integration</a></li>
+                            <li><a href="accounting-software.html">Accounting Software</a></li>
+                            <li><a href="payment-gateways.html">Payment Gateways</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+            <!-- Sidebar -->
+        </div>
+    </div>
+    <!-- Left Sidebar End -->
+
+    <!-- ============================================================== -->
+    <!-- Start right Content here -->
+    <!-- ============================================================== -->
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- Page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-flex align-items-center justify-content-between">
+                            <h4 class="mb-0">Financial Calendar</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                    <li class="breadcrumb-item active">Financial Calendar</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Controls -->
+                <div class="row mb-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary" onclick="financialCalendar.previousPeriod()">
+                                <i class="mdi mdi-chevron-left"></i> Previous
+                            </button>
+                            <button class="btn btn-primary" onclick="financialCalendar.today()">Today</button>
+                            <button class="btn btn-outline-primary" onclick="financialCalendar.nextPeriod()">
+                                Next <i class="mdi mdi-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <button class="btn btn-outline-secondary" onclick="financialCalendar.changeView('dayGridMonth')">Month</button>
+                            <button class="btn btn-outline-secondary" onclick="financialCalendar.changeView('dayGridWeek')">Week</button>
+                            <button class="btn btn-outline-secondary" onclick="financialCalendar.changeView('dayGridDay')">Day</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar and Summary -->
+                <div class="row">
+                    <!-- Main Calendar -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <div id="financial-calendar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Summary -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Period Summary</h4>
+                                
+                                <div class="period-selector mb-4">
+                                    <label class="form-label">Select Period</label>
+                                    <select class="form-select" id="period-selector" onchange="financialCalendar.updatePeriodSummary()">
+                                        <option value="current-month">Current Month</option>
+                                        <option value="current-quarter">Current Quarter</option>
+                                        <option value="current-year">Current Year</option>
+                                        <option value="last-month">Last Month</option>
+                                        <option value="last-quarter">Last Quarter</option>
+                                        <option value="last-year">Last Year</option>
+                                    </select>
+                                </div>
+
+                                <div class="summary-stats">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Total Revenue:</span>
+                                        <span class="text-success fw-bold" id="period-revenue">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Total Expenses:</span>
+                                        <span class="text-danger fw-bold" id="period-expenses">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Net Profit:</span>
+                                        <span class="text-primary fw-bold" id="period-profit">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Profit Margin:</span>
+                                        <span class="fw-bold" id="period-margin">0%</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Tax Obligation:</span>
+                                        <span class="text-warning fw-bold" id="period-tax">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Tax Savings:</span>
+                                        <span class="text-info fw-bold" id="period-savings">$0</span>
+                                    </div>
+                                </div>
+
+                                <hr />
+
+                                <h6 class="mb-3">Top Categories</h6>
+                                <div id="top-categories">
+                                    <!-- Top categories will be populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row">
+                    <!-- Revenue Trends -->
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Revenue Trends</h4>
+                                <canvas id="revenueTrendsChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expense Breakdown -->
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Expense Breakdown</h4>
+                                <canvas id="expenseBreakdownChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cash Flow and Tax Analysis -->
+                <div class="row">
+                    <!-- Cash Flow Analysis -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Cash Flow Analysis</h4>
+                                <canvas id="cashFlowChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tax Analysis -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Tax Analysis</h4>
+                                <div class="tax-breakdown">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Taxable Income:</span>
+                                        <span id="taxable-income">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Tax Rate:</span>
+                                        <span id="tax-rate">25%</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Base Tax:</span>
+                                        <span id="base-tax">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Deductions:</span>
+                                        <span id="tax-deductions">$0</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Credits:</span>
+                                        <span id="tax-credits">$0</span>
+                                    </div>
+                                    <hr />
+                                    <div class="d-flex justify-content-between mb-2 fw-bold">
+                                        <span>Final Tax:</span>
+                                        <span id="final-tax">$0</span>
+                                    </div>
+                                </div>
+
+                                <hr />
+
+                                <h6 class="mb-3">Tax Optimization Tips</h6>
+                                <div id="tax-tips">
+                                    <!-- Tax tips will be populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Transactions -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Period Transactions</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-centered table-nowrap mb-0" id="period-transactions-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Description</th>
+                                                <th>Category</th>
+                                                <th>Amount</th>
+                                                <th>Tax Exemptions</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="period-transactions-tbody">
+                                            <!-- Transactions will be populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        ©
+                        <script>document.write(new Date().getFullYear())</script> Virtual CFO Dashboard<span class="d-none d-sm-inline-block"> -
+                            AI-Powered Financial Management System</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->
+
+<!-- Transaction Detail Modal -->
+<div class="modal fade" id="transactionDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Transaction Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="transaction-detail-content">
+                <!-- Transaction details will be populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="financialCalendar.editTransaction()">Edit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="assets/libs/jquery/jquery.min.js"></script>
+<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="assets/libs/simplebar/simplebar.min.js"></script>
+<script src="assets/libs/node-waves/waves.min.js"></script>
+
+<!-- App JS -->
+<script src="assets/js/app.js"></script>
+
+<!-- Financial Calendar JS -->
+<script src="assets/js/financial-calendar.js"></script>
+
+</body>
+
+</html>

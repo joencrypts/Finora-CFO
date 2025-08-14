@@ -1,0 +1,40 @@
+{
+  "name": "virtual-cfo-dashboard",
+  "version": "1.0.0",
+  "description": "AI-powered Virtual CFO web application with financial analytics and event planning",
+  "main": "layouts/index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx http-server . -p 3000 -o",
+    "build": "echo 'Static site - no build required'",
+    "vercel-build": "echo 'Static site - no build required'"
+  },
+  "keywords": [
+    "virtual-cfo",
+    "financial-analytics",
+    "ai-powered",
+    "dashboard",
+    "business-intelligence",
+    "event-planning",
+    "gemini-ai"
+  ],
+  "author": "Virtual CFO Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/virtual-cfo-dashboard.git"
+  },
+  "homepage": "https://virtual-cfo-dashboard.vercel.app",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

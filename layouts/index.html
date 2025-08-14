@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Virtual CFO Dashboard | AI-Powered Financial Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="AI-Powered Virtual CFO Dashboard for Financial Management & Analytics" name="description" />
+    <meta content="Virtual CFO" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Virtual CFO CSS -->
+    <link href="assets/css/virtual-cfo-custom.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body data-sidebar="dark">
+
+<!-- Loader -->
+<div id="preloader">
+    <div id="status">
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <!-- LOGO -->
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo logo-dark">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+
+                    <a href="index.html" class="logo logo-light">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect" id="vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+
+                <div class="d-none d-sm-block ms-2">
+                    <h4 class="page-title font-size-18">Virtual CFO Dashboard</h4>
+                </div>
+
+            </div>
+
+            <div class="d-flex">
+                <!-- Currency Selector -->
+                <div class="dropdown d-inline-block me-3">
+                    <button type="button" class="btn btn-outline-primary dropdown-toggle" id="currency-selector" 
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="mdi mdi-currency-inr me-1"></i>
+                        <span id="selected-currency">INR</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#" onclick="dashboard.changeCurrency('INR')">
+                            <i class="mdi mdi-currency-inr me-2"></i>INR (₹)
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="dashboard.changeCurrency('USD')">
+                            <i class="mdi mdi-currency-usd me-2"></i>USD ($)
+                        </a>
+                        <a class="dropdown-item" href="#" onclick="dashboard.changeCurrency('EUR')">
+                            <i class="mdi mdi-currency-eur me-2"></i>EUR (€)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Business Info Display -->
+                <div class="d-none d-md-block me-3">
+                    <div class="text-end">
+                        <small class="text-muted d-block">Welcome, <span id="business-contact-name">Business Owner</span></small>
+                        <small class="text-muted d-block"><span id="business-name">Company</span> • <span id="business-industry">Industry</span></small>
+                    </div>
+                </div>
+
+                <div class="dropdown d-inline-block ms-2">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-1.jpg"
+                            alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="#"><i class="dripicons-user font-size-16 align-middle me-2"></i>
+                            Profile</a>
+                        <a class="dropdown-item" href="#"><i class="dripicons-gear font-size-16 align-middle me-2"></i>
+                            Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#"><i class="dripicons-exit font-size-16 align-middle me-2"></i>
+                            Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+
+        <div data-simplebar class="h-100">
+
+            <!--- Sidemenu -->
+            <div id="sidebar-menu">
+                <!-- Left Menu Start -->
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">Virtual CFO</li>
+
+                    <li>
+                        <a href="index.html" class="waves-effect active">
+                            <i class="dripicons-device-desktop"></i>
+                            <span>Financial Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="daily-finance.html" class="waves-effect">
+                            <i class="dripicons-calendar"></i>
+                            <span>Daily Finance Entry</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financial-calendar.html" class="waves-effect">
+                            <i class="dripicons-card"></i>
+                            <span>Financial Calendar</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cfo-ai-assistant.html" class="waves-effect">
+                            <i class="dripicons-network-1"></i>
+                            <span>AI CFO Assistant</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-title">Financial Analysis</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-graph-line"></i>
+                            <span> Financial Reports </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="revenue-analysis.html">Revenue Analysis</a></li>
+                            <li><a href="expense-breakdown.html">Expense Breakdown</a></li>
+                            <li><a href="cash-flow-analysis.html">Cash Flow Analysis</a></li>
+                            <li><a href="tax-optimization.html">Tax Optimization</a></li>
+                            <li><a href="profitability-trends.html">Profitability Trends</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-list"></i>
+                            <span> Financial Data </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="income-sources.html">Income Sources</a></li>
+                            <li><a href="expense-categories.html">Expense Categories</a></li>
+                            <li><a href="tax-records.html">Tax Records</a></li>
+                            <li><a href="fund-utilization.html">Fund Utilization</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-title">Settings & Tools</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-copy"></i>
+                            <span> Configuration </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="company-profile.html">Company Profile</a></li>
+                            <li><a href="tax-settings.html">Tax Settings</a></li>
+                            <li><a href="user-management.html">User Management</a></li>
+                            <li><a href="backup-restore.html">Backup & Restore</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-inbox"></i>
+                            <span> Integrations </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="bank-integration.html">Bank Integration</a></li>
+                            <li><a href="accounting-software.html">Accounting Software</a></li>
+                            <li><a href="tax-gateways.html">Tax Gateways</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+            <!-- Sidebar -->
+        </div>
+    </div>
+    <!-- Left Sidebar End -->
+
+    <!-- ============================================================== -->
+    <!-- Start right Content here -->
+    <!-- ============================================================== -->
+    <div class="main-content">
+        <div class="page-content">
+                <div class="container-fluid">
+
+                <!-- Page title -->
+                    <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-flex align-items-center justify-content-between">
+                            <h4 class="mb-0">Financial Dashboard</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Virtual CFO</a></li>
+                                    <li class="breadcrumb-item active">Dashboard</li>
+                                </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Business Profile Configuration -->
+                <div class="row mb-4" id="business-config-section">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">
+                                    <i class="mdi mdi-cog text-primary me-2"></i>Business Profile Configuration
+                                </h5>
+                                <p class="text-muted mb-3">Configure your business profile by providing a JSON data link or using the default profile.</p>
+                                
+                                <!-- Auto-load Configuration -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <i class="mdi mdi-information-outline me-2"></i>
+                                            <strong>Auto-load Feature:</strong> You can automatically load business profiles from external JSON URLs. The system will fetch and process the data automatically.
+                                        </div>
+                                    </div>
+                                </div>
+
+                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="input-group mb-3">
+                                            <input type="url" class="form-control" id="business-profile-url" 
+                                                   placeholder="https://example.com/business-profile.json" 
+                                                   value="">
+                                            <button class="btn btn-primary" type="button" onclick="dashboard.loadBusinessProfileFromURL()">
+                                                <i class="mdi mdi-download me-2"></i>Load Profile
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">Enter a valid JSON URL containing your business profile data</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-secondary" onclick="dashboard.loadDefaultBusinessProfile()">
+                                            <i class="mdi mdi-refresh me-2"></i>Use Default Profile
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Load Presets -->
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <h6 class="text-muted mb-2">Quick Load Presets:</h6>
+                                        <div class="btn-group" role="group">
+                                            <button type="button" class="btn btn-outline-info btn-sm" onclick="dashboard.loadPresetURL('https://api.example.com/business-profiles/sketch.json')">
+                                                <i class="mdi mdi-rocket me-1"></i>Sketch Profile
+                                            </button>
+                                            <button type="button" class="btn btn-outline-info btn-sm" onclick="dashboard.loadPresetURL('https://api.example.com/business-profiles/startup.json')">
+                                                <i class="mdi mdi-lightbulb me-1"></i>Startup Profile
+                                            </button>
+                                            <button type="button" class="btn btn-outline-info btn-sm" onclick="dashboard.loadPresetURL('https://api.example.com/business-profiles/corporate.json')">
+                                                <i class="mdi mdi-office-building me-1"></i>Corporate Profile
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- URL Status and History -->
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="card border-light">
+                                            <div class="card-body p-3">
+                                                <h6 class="card-title mb-2">
+                                                    <i class="mdi mdi-link text-primary me-2"></i>Current URL Status
+                                                </h6>
+                                                <div id="url-status-display">
+                                                    <span class="badge bg-secondary">No URL configured</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card border-light">
+                                            <div class="card-body p-3">
+                                                <h6 class="card-title mb-2">
+                                                    <i class="mdi mdi-history text-info me-2"></i>Last Loaded
+                                                </h6>
+                                                <div id="last-loaded-display">
+                                                    <small class="text-muted">Never</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Onboarding Welcome -->
+                <div class="row mb-4" id="business-welcome-section">
+                    <div class="col-12">
+                        <div class="card bg-gradient-primary text-white">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-8">
+                                        <h3 class="mb-3">Welcome to Your Virtual CFO Dashboard!</h3>
+                                        <p class="mb-3">Based on your business profile, we've prepared personalized financial insights and recommendations.</p>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p class="mb-1"><strong>Company:</strong> <span id="welcome-company-name">Loading...</span></p>
+                                                <p class="mb-1"><strong>Industry:</strong> <span id="welcome-industry">Loading...</span></p>
+                                                <p class="mb-1"><strong>Business Type:</strong> <span id="welcome-business-type">Loading...</span></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p class="mb-1"><strong>Years in Business:</strong> <span id="welcome-years">Loading...</span></p>
+                                                <p class="mb-1"><strong>Annual Revenue:</strong> <span id="welcome-revenue">Loading...</span></p>
+                                                <p class="mb-1"><strong>Primary Goal:</strong> <span id="welcome-goal">Loading...</span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 text-center">
+                                        <i class="mdi mdi-chart-line font-size-48 text-white-50"></i>
+                                        <h5 class="mt-2">AI CFO Ready</h5>
+                                        <p class="mb-0">Your financial advisor is ready to help!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI CFO Initial Analysis -->
+                <div class="row mb-4" id="ai-initial-analysis">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-robot text-primary me-2"></i>AI CFO Initial Business Analysis
+                                </h4>
+                                <div id="ai-analysis-content">
+                                    <div class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">AI CFO is analyzing your business profile...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Data Controls -->
+                <div class="row mb-4" id="sample-data-section">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">Get Started with Sample Data</h5>
+                                <p class="text-muted mb-3">Load realistic financial data to explore all dashboard features immediately.</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary" onclick="dashboard.loadSampleData()">
+                                        <i class="mdi mdi-database-plus me-2"></i>Load Sample Data
+                                    </button>
+                                    <button class="btn btn-outline-info" onclick="dashboard.exportSampleData()">
+                                        <i class="mdi mdi-download me-2"></i>Export Sample Data
+                                    </button>
+                                    <button class="btn btn-outline-warning" onclick="dashboard.clearAllData()">
+                                        <i class="mdi mdi-delete me-2"></i>Clear All Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Overview Cards -->
+                <div class="row">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Total Revenue</p>
+                                        <h4 class="mb-0" id="total-revenue">₹0</h4>
+                                    </div>
+
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-primary">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-currency-inr font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Total Expenses</p>
+                                        <h4 class="mb-0" id="total-expenses">₹0</h4>
+                                    </div>
+
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-danger">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-trending-down font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Net Profit</p>
+                                        <h4 class="mb-0" id="net-profit">₹0</h4>
+                                    </div>
+
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-success">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-trending-up font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card mini-stats-wid">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <p class="text-muted fw-medium">Tax Savings</p>
+                                        <h4 class="mb-0" id="tax-savings">₹0</h4>
+                                    </div>
+
+                                    <div class="flex-shrink-0 align-self-center">
+                                        <div class="mini-stat-icon avatar-sm rounded-circle bg-warning">
+                                            <span class="avatar-title">
+                                                <i class="mdi mdi-gavel font-size-24"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+                                </div>
+
+                <!-- Charts Row -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Revenue vs Expenses Trend</h4>
+                                <canvas id="revenue-expense-chart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Expense Breakdown</h4>
+                                <canvas id="expense-breakdown-chart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Recent Financial Transactions</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-centered table-nowrap mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Description</th>
+                                                <th>Category</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recent-transactions-tbody">
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">
+                                                    No transactions yet. Start by entering financial data or load sample data.
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Quick Actions -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Quick Actions</h4>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <a href="daily-finance.html" class="card quick-action-card text-decoration-none">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-plus-circle font-size-48 text-primary mb-3"></i>
+                                                <h5>Add Transaction</h5>
+                                                <p class="text-muted mb-0">Enter new income or expense</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <a href="financial-calendar.html" class="card quick-action-card text-decoration-none">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-calendar font-size-48 text-success mb-3"></i>
+                                                <h5>View Calendar</h5>
+                                                <p class="text-muted mb-0">Monthly financial overview</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <a href="cfo-ai-assistant.html" class="card quick-action-card text-decoration-none">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-robot font-size-48 text-info mb-3"></i>
+                                                <h5>AI CFO Chat</h5>
+                                                <p class="text-muted mb-0">Get financial advice</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card quick-action-card" onclick="dashboard.generateFinancialReport()">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-file-chart font-size-48 text-warning mb-3"></i>
+                                                <h5>Generate Report</h5>
+                                                <p class="text-muted mb-0">Download financial summary</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        ©
+                        <script>document.write(new Date().getFullYear())</script> Virtual CFO Dashboard<span class="d-none d-sm-inline-block"> -
+                            AI-Powered Financial Management System</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->
+
+<!-- Right Sidebar -->
+<div class="right-bar">
+    <div data-simplebar class="h-100">
+        <div class="rightbar-title px-3 py-4">
+            <a href="javascript:void(0);" class="right-bar-toggle float-end">
+                <i class="mdi mdi-close noti-icon"></i>
+            </a>
+            <h5 class="m-0">Quick Actions</h5>
+        </div>
+
+        <!-- Quick Actions -->
+        <hr class="mt-0" />
+        <div class="p-4">
+            <div class="mb-3">
+                <a href="daily-finance.html" class="btn btn-primary btn-block">
+                    <i class="mdi mdi-plus me-2"></i>Add Financial Entry
+                </a>
+            </div>
+
+            <div class="mb-3">
+                <a href="cfo-ai-assistant.html" class="btn btn-info btn-block">
+                    <i class="mdi mdi-robot me-2"></i>AI CFO Consultation
+                </a>
+            </div>
+
+            <div class="mb-3">
+                <a href="financial-calendar.html" class="btn btn-success btn-block">
+                    <i class="mdi mdi-calendar me-2"></i>View Calendar
+                </a>
+            </div>
+
+            <hr />
+            
+            <h6 class="mt-4">Quick Stats</h6>
+            <div class="quick-stats">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Today's P&L:</span>
+                    <span id="quick-today-pl">$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Week's Revenue:</span>
+                    <span id="quick-week-revenue">$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Month's Expenses:</span>
+                    <span id="quick-month-expenses">$0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end slimscroll-menu-->
+</div>
+<!-- /Right-bar -->
+
+<!-- Right bar overlay-->
+<div class="rightbar-overlay"></div>
+
+<!-- JAVASCRIPT -->
+<script src="assets/libs/jquery/jquery.min.js"></script>
+<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="assets/libs/simplebar/simplebar.min.js"></script>
+<script src="assets/libs/node-waves/waves.min.js"></script>
+
+<!-- App JS -->
+<script src="assets/js/app.js"></script>
+
+<!-- Sample Data -->
+<script src="assets/js/sample-data.js"></script>
+
+<!-- Virtual CFO Dashboard JS -->
+<script src="assets/js/virtual-cfo-dashboard.js"></script>
+
+</body>
+
+</html>

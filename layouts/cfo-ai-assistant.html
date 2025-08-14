@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>AI CFO Assistant | Virtual CFO Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="AI-Powered Virtual CFO Assistant for Financial Guidance" name="description" />
+    <meta content="Virtual CFO" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+    <!-- Bootstrap Css -->
+    <link href="assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+
+    <!-- Icons Css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Virtual CFO CSS -->
+    <link href="assets/css/virtual-cfo-custom.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body data-sidebar="dark">
+
+<!-- Loader -->
+<div id="preloader">
+    <div id="status">
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+    <header id="page-topbar">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <!-- LOGO -->
+                <div class="navbar-brand-box">
+                    <a href="index.html" class="logo logo-dark">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+
+                    <a href="index.html" class="logo logo-light">
+                        <span class="logo-sm">
+                            <img src="assets/images/finora-logo.svg" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="assets/images/finora-logo.svg" alt="" height="20">
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect" id="vertical-menu-btn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
+
+                <div class="d-none d-sm-block ms-2">
+                    <h4 class="page-title font-size-18">AI CFO Assistant</h4>
+                </div>
+
+            </div>
+
+            <div class="d-flex">
+                <!-- API Status Display -->
+                <div class="d-none d-md-block me-3">
+                    <div id="api-status">
+                        <span class="badge bg-warning">
+                            <i class="mdi mdi-alert me-1"></i>Gemini API Key Required
+                        </span>
+                    </div>
+                </div>
+
+                <!-- API Configuration Button -->
+                <div class="d-none d-md-block me-3">
+                    <button class="btn btn-outline-primary btn-sm" id="configure-api-btn">
+                        <i class="mdi mdi-cog me-1"></i>Configure API
+                    </button>
+                </div>
+
+                <div class="dropdown d-inline-block ms-2">
+                    <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-1.jpg"
+                            alt="Header Avatar">
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="#"><i class="dripicons-user font-size-16 align-middle me-2"></i>
+                            Profile</a>
+                        <a class="dropdown-item" href="#"><i class="dripicons-gear font-size-16 align-middle me-2"></i>
+                            Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#"><i class="dripicons-exit font-size-16 align-middle me-2"></i>
+                            Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+
+        <div data-simplebar class="h-100">
+
+            <!--- Sidemenu -->
+            <div id="sidebar-menu">
+                <!-- Left Menu Start -->
+                <ul class="metismenu list-unstyled" id="side-menu">
+                    <li class="menu-title">Virtual CFO</li>
+
+                    <li>
+                        <a href="index.html" class="waves-effect">
+                            <i class="dripicons-device-desktop"></i>
+                            <span>Financial Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="daily-finance.html" class="waves-effect">
+                            <i class="dripicons-calendar"></i>
+                            <span>Daily Finance Entry</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="financial-calendar.html" class="waves-effect">
+                            <i class="dripicons-card"></i>
+                            <span>Financial Calendar</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cfo-ai-assistant.html" class="waves-effect active">
+                            <i class="dripicons-network-1"></i>
+                            <span>AI CFO Assistant</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-title">Financial Analysis</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-graph-line"></i>
+                            <span> Financial Reports </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="revenue-analysis.html">Revenue Analysis</a></li>
+                            <li><a href="expense-breakdown.html">Expense Breakdown</a></li>
+                            <li><a href="cash-flow-analysis.html">Cash Flow Analysis</a></li>
+                            <li><a href="tax-optimization.html">Tax Optimization</a></li>
+                            <li><a href="profitability-trends.html">Profitability Trends</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-list"></i>
+                            <span> Financial Data </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="income-sources.html">Income Sources</a></li>
+                            <li><a href="expense-categories.html">Expense Categories</a></li>
+                            <li><a href="tax-records.html">Tax Records</a></li>
+                            <li><a href="fund-utilization.html">Fund Utilization</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-title">Settings & Tools</li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-copy"></i>
+                            <span> Configuration </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="company-profile.html">Company Profile</a></li>
+                            <li><a href="tax-settings.html">Tax Settings</a></li>
+                            <li><a href="user-management.html">User Management</a></li>
+                            <li><a href="backup-restore.html">Backup & Restore</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                            <i class="dripicons-inbox"></i>
+                            <span> Integrations </span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="bank-integration.html">Bank Integration</a></li>
+                            <li><a href="accounting-software.html">Accounting Software</a></li>
+                            <li><a href="tax-gateways.html">Tax Gateways</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+            <!-- Sidebar -->
+        </div>
+    </div>
+    <!-- Left Sidebar End -->
+
+    <!-- ========== Start right Content here ========== -->
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- Page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-flex align-items-center justify-content-between">
+                            <h4 class="mb-0">AI CFO Assistant</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Virtual CFO</a></li>
+                                    <li class="breadcrumb-item active">AI CFO Assistant</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Status Banner -->
+                <div class="row mb-4" id="ai-status-banner">
+                    <div class="col-12">
+                        <div class="card bg-gradient-info text-white">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-8">
+                                        <h5 class="mb-2">
+                                            <i class="mdi mdi-robot text-white-50 me-2"></i>AI-Powered Financial Analysis
+                                        </h5>
+                                        <p class="mb-2">Powered by Google Gemini AI for intelligent financial insights and recommendations.</p>
+                                        <p class="mb-0">Get real-time analysis of your financial data, tax optimization strategies, and growth recommendations.</p>
+                                    </div>
+                                    <div class="col-lg-4 text-center">
+                                        <i class="mdi mdi-brain font-size-48 text-white-50"></i>
+                                        <h6 class="mt-2">Gemini AI Ready</h6>
+                                        <p class="mb-0">Advanced financial intelligence</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Analysis Actions -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">
+                                    <i class="mdi mdi-lightning-bolt text-warning me-2"></i>Quick Analysis Actions
+                                </h5>
+                                <p class="text-muted mb-3">Get instant AI-powered insights on key financial areas.</p>
+                                <div class="row">
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-primary w-100 h-100" onclick="aiCFO.performQuickAnalysis('cash-flow')">
+                                            <i class="mdi mdi-cash-multiple font-size-24 mb-2"></i><br>
+                                            Cash Flow Analysis
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-success w-100 h-100" onclick="aiCFO.performQuickAnalysis('tax-optimization')">
+                                            <i class="mdi mdi-gavel font-size-24 mb-2"></i><br>
+                                            Tax Optimization
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-danger w-100 h-100" onclick="aiCFO.performQuickAnalysis('expense-analysis')">
+                                            <i class="mdi mdi-chart-line font-size-24 mb-2"></i><br>
+                                            Expense Analysis
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-info w-100 h-100" onclick="aiCFO.performQuickAnalysis('revenue-growth')">
+                                            <i class="mdi mdi-trending-up font-size-24 mb-2"></i><br>
+                                            Revenue Growth
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-warning w-100 h-100" onclick="aiCFO.performQuickAnalysis('investment-advice')">
+                                            <i class="mdi mdi-investment font-size-24 mb-2"></i><br>
+                                            Investment Advice
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <button class="btn btn-outline-secondary w-100 h-100" onclick="aiCFO.performQuickAnalysis('risk-assessment')">
+                                            <i class="mdi mdi-shield-check font-size-24 mb-2"></i><br>
+                                            Risk Assessment
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Row -->
+                <div class="row">
+                    <!-- Chat Interface -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-chat text-primary me-2"></i>AI CFO Chat Interface
+                                </h4>
+                                
+                                <!-- Chat Container -->
+                                <div class="chat-container" id="chat-container">
+                                    <!-- Chat messages will be populated here -->
+                                </div>
+
+                                <!-- Chat Input Form -->
+                                <form id="chat-form" class="mt-3">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="chat-input" 
+                                               placeholder="Ask your AI CFO anything about your finances..." required>
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="mdi mdi-send me-2"></i>Send
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Chat Tips -->
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <strong>Try asking:</strong> "How can I optimize my tax strategy?", "Analyze my cash flow health", 
+                                        "What are my growth opportunities?", "How can I reduce expenses?"
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Panel -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-lightbulb text-warning me-2"></i>AI Insights Panel
+                                </h4>
+
+                                <!-- AI Metrics -->
+                                <div class="mb-4">
+                                    <h6 class="text-primary mb-3">Financial Health Scores</h6>
+                                    <div class="row">
+                                        <div class="col-6 mb-3">
+                                            <div class="text-center">
+                                                <div class="font-size-24 font-weight-bold text-success" id="ai-cash-flow-score">-</div>
+                                                <small class="text-muted">Cash Flow</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="text-center">
+                                                <div class="font-size-24 font-weight-bold text-info" id="ai-profitability-score">-</div>
+                                                <small class="text-muted">Profitability</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="text-center">
+                                                <div class="font-size-24 font-weight-bold text-warning" id="ai-tax-efficiency-score">-</div>
+                                                <small class="text-muted">Tax Efficiency</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="text-center">
+                                                <div class="font-size-24 font-weight-bold text-danger" id="ai-risk-score">-</div>
+                                                <small class="text-muted">Risk Level</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Stats -->
+                                <div class="mb-4">
+                                    <h6 class="text-primary mb-3">Quick Financial Metrics</h6>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Revenue Trend:</span>
+                                        <span id="ai-revenue-trend">-</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Expense Ratio:</span>
+                                        <span id="ai-expense-ratio">-</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Profit Margin:</span>
+                                        <span id="ai-profit-margin">-</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Growth Potential:</span>
+                                        <span id="ai-growth-potential">-</span>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" id="generate-report-btn">
+                                        <i class="mdi mdi-file-chart me-2"></i>Generate Financial Report
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="aiCFO.performQuickAnalysis('cash-flow')">
+                                        <i class="mdi mdi-refresh me-2"></i>Refresh Analysis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis Scores -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-chart-donut text-info me-2"></i>AI Financial Analysis Scores
+                                </h4>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card bg-gradient-success text-white">
+                                            <div class="card-body text-center">
+                                                <h3 class="mb-2" id="cash-flow-health">-</h3>
+                                                <p class="mb-0">Cash Flow Health</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card bg-gradient-info text-white">
+                                            <div class="card-body text-center">
+                                                <h3 class="mb-2" id="profitability">-</h3>
+                                                <p class="mb-0">Profitability</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card bg-gradient-warning text-white">
+                                            <div class="card-body text-center">
+                                                <h3 class="mb-2" id="tax-efficiency">-</h3>
+                                                <p class="mb-0">Tax Efficiency</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card bg-gradient-danger text-white">
+                                            <div class="card-body text-center">
+                                                <h3 class="mb-2" id="risk-assessment">-</h3>
+                                                <p class="mb-0">Risk Assessment</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-lightbulb text-warning me-2"></i>AI-Generated Recommendations
+                                </h4>
+                                <div id="ai-recommendations">
+                                    <div class="text-center text-muted">
+                                        <i class="mdi mdi-robot font-size-48 text-muted mb-3"></i>
+                                        <p>Start a conversation with your AI CFO to get personalized financial recommendations.</p>
+                                        <button class="btn btn-primary" onclick="aiCFO.performQuickAnalysis('cash-flow')">
+                                            <i class="mdi mdi-play me-2"></i>Get Started
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Budgeting & Planning -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">
+                                    <i class="mdi mdi-calendar-multiple text-success me-2"></i>Event Budgeting & Planning
+                                </h4>
+                                <p class="text-muted mb-4">Plan your events with AI-powered budget recommendations and financial guidance.</p>
+                                
+                                <!-- Event Planning Tabs -->
+                                <ul class="nav nav-tabs nav-tabs-custom" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-bs-toggle="tab" href="#event-planner-tab" role="tab">
+                                            <i class="mdi mdi-calendar-plus text-primary me-1"></i>Event Planner
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="tab" href="#budget-tracker-tab" role="tab">
+                                            <i class="mdi mdi-chart-line text-success me-1"></i>Budget Tracker
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="tab" href="#event-history-tab" role="tab">
+                                            <i class="mdi mdi-history text-info me-1"></i>Event History
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <!-- Event Planner Tab -->
+                                    <div class="tab-pane active" id="event-planner-tab" role="tabpanel">
+                                        <div class="row mt-4">
+                                            <div class="col-lg-8">
+                                                <div class="card border-primary">
+                                                    <div class="card-header bg-primary text-white">
+                                                        <h5 class="mb-0">
+                                                            <i class="mdi mdi-robot me-2"></i>AI Event Budgeting Assistant
+                                                        </h5>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div id="event-chat-container" class="chat-container" style="height: 300px;">
+                                                            <!-- Event planning chat will be populated here -->
+                                                        </div>
+                                                        
+                                                        <!-- Event Planning Form -->
+                                                        <form id="event-planning-form" class="mt-3">
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control" id="event-chat-input" 
+                                                                       placeholder="Start planning your event! Try: 'I want to plan a corporate conference' or 'Help me budget for a product launch'" required>
+                                                                <button class="btn btn-primary" type="submit">
+                                                                    <i class="mdi mdi-send me-2"></i>Send
+                                                                </button>
+                                                            </div>
+                                                        </form>
+                                                        
+                                                        <div class="mt-3">
+                                                            <small class="text-muted">
+                                                                <strong>Quick Start Examples:</strong> "Plan a team building event", "Budget for a trade show", "Organize a client dinner"
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-lg-4">
+                                                <div class="card border-success">
+                                                    <div class="card-header bg-success text-white">
+                                                        <h5 class="mb-0">
+                                                            <i class="mdi mdi-chart-pie me-2"></i>Budget Summary
+                                                        </h5>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div id="event-budget-summary">
+                                                            <div class="text-center text-muted">
+                                                                <i class="mdi mdi-calendar-blank font-size-48 text-muted mb-3"></i>
+                                                                <p>Start planning your event to see budget recommendations</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Planning Templates -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">
+                                    <i class="mdi mdi-lightning-bolt text-warning me-2"></i>Quick Event Templates
+                                </h5>
+                                <p class="text-muted mb-3">Use these templates to quickly start planning common business events.</p>
+                                
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card quick-event-template" onclick="aiCFO.startEventTemplate('corporate-conference')">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-presentation font-size-48 text-primary mb-3"></i>
+                                                <h6>Corporate Conference</h6>
+                                                <p class="text-muted small mb-0">Annual meetings, industry events</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card quick-event-template" onclick="aiCFO.startEventTemplate('product-launch')">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-rocket font-size-48 text-success mb-3"></i>
+                                                <h6>Product Launch</h6>
+                                                <p class="text-muted small mb-0">New product releases, demos</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card quick-event-template" onclick="aiCFO.startEventTemplate('team-building')">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-account-group font-size-48 text-info mb-3"></i>
+                                                <h6>Team Building</h6>
+                                                <p class="text-muted small mb-0">Employee engagement, workshops</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-3 col-md-6 mb-3">
+                                        <div class="card quick-event-template" onclick="aiCFO.startEventTemplate('client-dinner')">
+                                            <div class="card-body text-center">
+                                                <i class="mdi mdi-food-fork-drink font-size-48 text-warning mb-3"></i>
+                                                <h6>Client Entertainment</h6>
+                                                <p class="text-muted small mb-0">Dinners, networking events</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+
+                                    <!-- Budget Tracker Tab -->
+                                    <div class="tab-pane" id="budget-tracker-tab" role="tabpanel">
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title mb-3">Event Budget Tracking</h5>
+                                                        <div id="budget-tracking-content">
+                                                            <div class="text-center text-muted">
+                                                                <i class="mdi mdi-chart-line font-size-48 text-muted mb-3"></i>
+                                                                <p>Plan an event first to see budget tracking features</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+
+                                    <!-- Event History Tab -->
+                                    <div class="tab-pane" id="event-history-tab" role="tabpanel">
+                                        <div class="row mt-4">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title mb-3">Previous Event Plans</h5>
+                                                        <div id="event-history-content">
+                                                            <div class="text-center text-muted">
+                                                                <i class="mdi mdi-history font-size-48 text-muted mb-3"></i>
+                                                                <p>No previous events found. Start planning your first event!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        ©
+                        <script>document.write(new Date().getFullYear())</script> Virtual CFO Dashboard<span class="d-none d-sm-inline-block"> -
+                            AI-Powered Financial Management System</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->
+
+<!-- JAVASCRIPT -->
+<script src="assets/libs/jquery/jquery.min.js"></script>
+<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/libs/metismenu/metisMenu.min.js"></script>
+<script src="assets/libs/simplebar/simplebar.min.js"></script>
+<script src="assets/libs/node-waves/waves.min.js"></script>
+
+<!-- App JS -->
+<script src="assets/js/app.js"></script>
+
+<!-- AI CFO Assistant JS -->
+<script src="assets/js/ai-cfo-assistant.js"></script>
+
+</body>
+
+</html>
