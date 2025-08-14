@@ -7,34 +7,34 @@
       "use": "@vercel/static"
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/",
-      "dest": "/layouts/index.html"
+      "source": "/",
+      "destination": "/layouts/index.html"
     },
     {
-      "src": "/dashboard",
-      "dest": "/layouts/index.html"
+      "source": "/dashboard",
+      "destination": "/layouts/index.html"
     },
     {
-      "src": "/daily-finance",
-      "dest": "/layouts/daily-finance.html"
+      "source": "/daily-finance",
+      "destination": "/layouts/daily-finance.html"
     },
     {
-      "src": "/financial-calendar",
-      "dest": "/layouts/financial-calendar.html"
+      "source": "/financial-calendar",
+      "destination": "/layouts/financial-calendar.html"
     },
     {
-      "src": "/ai-cfo",
-      "dest": "/layouts/cfo-ai-assistant.html"
+      "source": "/ai-cfo",
+      "destination": "/layouts/cfo-ai-assistant.html"
     },
     {
-      "src": "/assets/(.*)",
-      "dest": "/layouts/assets/$1"
+      "source": "/assets/(.*)",
+      "destination": "/layouts/assets/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/layouts/$1"
+      "source": "/(.*)",
+      "destination": "/layouts/$1"
     }
   ],
   "headers": [
